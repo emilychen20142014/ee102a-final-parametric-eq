@@ -24,6 +24,7 @@ https://ccrma.stanford.edu/~jos/filters/Peaking_Equalizers.html<br>
 this guy was funny but unironically helpful: https://atparisi.com/html/peakingEQFilter.html<br>
 https://github.com/alex-parisi/biquad-filters/blob/main/python/src/biquads/filters/biquad.py<br>
 https://docs.python.org/3/library/threading.html<br>
+https://python-sounddevice.readthedocs.io/en/latest/api/streams.html#sounddevice.OutputStream<br>
 
 notes for concepts we used t/o project:<br>
 will add
