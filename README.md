@@ -1,27 +1,75 @@
-(insert report here)
+# EE102a Final Project Report
 
-setup:<br>
-<br>
+**Group:** Emily Chen, Angelina Kim, Grace Sun
 
-please see requirements.txt<br>
+## Overview
 
-extra:<br>
-tool to convert mp4a/aac to mp3:<br>
-ffmpeg<br>
-to test longer songs (be warned, it does get really fricking slow): body2body.mp3 works, aac ver is not it<br>
+For our final project, we implemented a graphic equalizer for audio in Python. An equalizer lets you manipulate the gain of specific frequency bands of audio independently from each other; we thought this would be a good fit for a final project because it deals with sampling and processing data within the frequency domain. Our final project takes audio input and displays its waveform, and plots it in the frequency domain on a logarithmic scale. The user can drag a bar up and down among one of six determined frequency bands (designed to divide into general sections of human hearing).
 
-some links we used for inspo<br>
+## Image
+
+< ADD IMAGE HERE>
+
+## Video Demo
+
+- [BTS "Body to Body" song](https://github.com/emilychen20142014/ee102a-final-parametric-eq/blob/main/body2body.mov)
+- [Lion King "Circle of Life" song](https://github.com/emilychen20142014/ee102a-final-parametric-eq/blob/main/circleoflife.mov)
+
+If you would like to run this locally, instructions (in addition to `requirements.txt`) are located in our [GitHub](https://github.com/emilychen20142014/ee102a-final-parametric-eq), which has all of our work (programs, mp3 files, etc.) for this project.
+
+## Implementation
+
+This project includes many details, but for brevity, we summarize key components of the project, which consist of the following:
+
+### PCM Conversion / Audio Loading
+
+As audio is processed, we set datatype equal to float32 (which we found worked for most audio files, and changed if
+there were discrepancies). To avoid multichannel conflicts, we average all channels present within the PCM data to one mono channel, which is what we perform analysis on for the rest of the project. We selected PCM because PCM data is raw and unedited, unlike MP3 files which can throw away certain frequencies/details in the process. We calculate bufferSize by analyzing the length of pcm_data.
+
+Most relevant to the class was calculating the FFT, which we delve deeper on within the "Course Connections" section of this report.
+
+### Peaking EQ Biquad Filter
+
+- Originally we weren't going to use this but realized it has these benefits
+
+### SOS Building
+
+- Through this we realized that as audio gain processed, changes may be applied actively only when SOS fitler partially updated
+
+### Threading
+
+- Really interesting! We ended up not using in final version, but learned how to maintain 2 tasks at once
+
+### UI/UX
+
+- Everything in dB, so you add the gain
+
+## Course Connections
+
+Finally, we wanted to include a section covering course-related components to highlight the relevance of our project to the awesome ideas we've covered in 102A 🤩
+
+Specifically, we calculated magnitudes of frequency by taking the Real Fast Fourier Transform (RFFT) function (rfftfreq, which indicates both amplitude and corresponding frequency). Based on even and odd sizes of current bin indices, we see if we should add one more additional bin right at Nyquist frequency. In addition, we double magnitude to account for negative frequency. We decided to have this project in terms of dB because that's more similar to how humans hear pitch, and we'd be able to simply add gain instead of multiplying, as within the logarithmic syntax. After calculating the frequency domain, we interpolate frequency domain data because currently, FFT bins are linearly spaced and points calculated with fft_freqs are logarithmically spaced; hence, we need to align frequencies from geomspace with FFT bins (through interpolating, which draws straight line between two nearest bins in needed dB space and estimating value). Then, after identifying local frequencies, we calculate average dB for each each band, which is where we put the "line" for each frequency band in our final UI.
+
+---
+Thank you for an amazing quarter! For any questions, please email emxchen@stanford.edu, grace.sun2@stanford.edu, and akim29@stanford.edu. Go Fourier Transforms & EE102A!
+
+Links we used for inspo<br>
 https://webaudio.github.io/Audio-EQ-Cookbook/audio-eq-cookbook.html<br>
 https://ccrma.stanford.edu/~jos/filters/Peaking_Equalizers.html<br>
-this guy was funny but unironically helpful: https://atparisi.com/html/peakingEQFilter.html<br>
+this guy was funny but unironically really really helpful for calculating peaking eq: https://atparisi.com/html/peakingEQFilter.html<br>
 https://github.com/alex-parisi/biquad-filters/blob/main/python/src/biquads/filters/biquad.py<br>
 https://docs.python.org/3/library/threading.html<br>
 https://python-sounddevice.readthedocs.io/en/latest/api/streams.html#sounddevice.OutputStream<br>
 
 notes for concepts we used t/o project:<br>
 
+### Peaking EQ
 <img width="780" height="980" alt="image" src="https://github.com/user-attachments/assets/81cf2d0c-0a8d-431d-a3cc-0fd50c355ac9" />
+
+### SOS
 <img width="761" height="1055" alt="image" src="https://github.com/user-attachments/assets/c0760fd7-049c-49db-a63d-7789de700da4" />
+
+### Threading
 <img width="808" height="909" alt="image" src="https://github.com/user-attachments/assets/177f93bb-be70-461f-b0cb-565dae4e2e76" />
 <img width="824" height="549" alt="image" src="https://github.com/user-attachments/assets/39d68df6-0fc7-46e8-938b-36926bc4ddcc" />
 
