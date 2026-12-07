@@ -24,13 +24,19 @@ This project includes many details, but for brevity, we summarize key components
 ### PCM Conversion / Audio Loading
 
 As audio is processed, we set datatype equal to float32 (which we found worked for most audio files, and changed if
-there were discrepancies). To avoid multichannel conflicts, we average all channels present within the PCM data to one mono channel, which is what we perform analysis on for the rest of the project. We selected PCM because PCM data is raw and unedited, unlike MP3 files which can throw away certain frequencies/details in the process. We calculate bufferSize by analyzing the length of pcm_data.
+there were discrepancies). We normalized these values to be within [-1,1]. This data setup allowe dus to avoid overflow when boosting bands (also the `sounddevice` library lieks this). To avoid multichannel conflicts, we average all channels present within the PCM data to one mono channel, which is what we perform analysis on for the rest of the project. We selected PCM because PCM data is raw and unedited, unlike MP3 files which can throw away certain frequencies/details in the process. We calculate bufferSize by analyzing the length of pcm_data.
 
 Most relevant to the class was calculating the FFT, which we delve deeper on within the "Course Connections" section of this report.
 
 ### Peaking EQ Biquad Filter
 
-- Originally we weren't going to use this but realized it has these benefits
+Originally, we werne't planning on using this filter, but realized that it had the following benefits:
+- It boosts frequency around center frequency while leaving rest of spectrum unchanged
+- Gain, center frequency, and width (Q) can be decided indepedently
+- Easy to compute & stable while still incoporating two most recent inputs/outputs
+- Each band uses 1 peaking filter at geometric mean of band (human hearing is logarithmic, so this was good)
+
+For further explanations on Peaking EQ Biquad, please see `SOS Building` section below, corresponding images at the bottom of the report, and our list of sources (there was a programmer named Alex P who had a hallucinogenic website on designing Peaking EQ filters! Very cool).
 
 ### SOS Building
 
@@ -48,7 +54,7 @@ Most relevant to the class was calculating the FFT, which we delve deeper on wit
 
 Finally, we wanted to include a section covering course-related components to highlight the relevance of our project to the awesome ideas we've covered in 102A 🤩
 
-Specifically, we calculated magnitudes of frequency by taking the Real Fast Fourier Transform (RFFT) function (rfftfreq, which indicates both amplitude and corresponding frequency). Based on even and odd sizes of current bin indices, we see if we should add one more additional bin right at Nyquist frequency. In addition, we double magnitude to account for negative frequency. We decided to have this project in terms of dB because that's more similar to how humans hear pitch, and we'd be able to simply add gain instead of multiplying, as within the logarithmic syntax. After calculating the frequency domain, we interpolate frequency domain data because currently, FFT bins are linearly spaced and points calculated with fft_freqs are logarithmically spaced; hence, we need to align frequencies from geomspace with FFT bins (through interpolating, which draws straight line between two nearest bins in needed dB space and estimating value). Then, after identifying local frequencies, we calculate average dB for each each band, which is where we put the "line" for each frequency band in our final UI.
+Specifically, we calculated magnitudes of frequency by taking the Real Fast Fourier Transform (RFFT) function (rfftfreq, which indicates both amplitude and corresponding frequency). Based on even and odd sizes of current bin indices, we see if we should add one more additional bin right at Nyquist frequency. In addition, we double magnitude to account for negative frequency. We decided to have this project in terms of dB because that's more similar to how humans hear pitch, and we'd be able to simply add gain instead of multiplying, as within the logarithmic syntax. After calculating the frequency domain, we interpolate frequency domain data because currently, FFT bins are linearly spaced and points calculated with fft_freqs are logarithmically spaced; hence, we need to align frequencies with FFT bins (through piecewise linear interpolation, which draws straight line between two nearest bins in needed dB space and estimating value). Then, after identifying local frequencies, we calculate average dB for each each band, which is where we put the "line" for each frequency band in our final UI.
 
 ---
 Thank you for an amazing quarter! For any questions, please email emxchen@stanford.edu, grace.sun2@stanford.edu, and akim29@stanford.edu. Go Fourier Transforms & EE102A!
