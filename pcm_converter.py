@@ -132,7 +132,7 @@ for i, (lo,hi) in enumerate(zip(band_edges, band_edges[1:])):
 
 update_y_axis() 
 
-def redraw_lines(): # refreshly draw average gain mouse user adjusted lines
+def redraw_lines(): 
      global sos_matrix
 
      for i, line in enumerate(band_lines):
@@ -190,14 +190,7 @@ def audio_play(outdata, frames, time, status):
 
 # function that allows you to start a new stream whenever you want
 def start_stream():
-     new_stream = sd.OutputStream(
-          channels=1,
-          samplerate=sample_rate,
-          blocksize=1024,
-          latency=0.05, 
-          dtype="float32",
-          callback=audio_play
-     )
+     new_stream = sd.OutputStream(channels=1, samplerate=sample_rate, blocksize=1024, latency=0.05, dtype="float32", callback=audio_play)
 
      new_stream.start()
      return new_stream
@@ -264,22 +257,17 @@ def update_playback():
      global updating_slider
 
      # avoid unnecessary redraws while paused, seeking, or dragging EQ
-     if paused or seeking or pending_seek is not None or dragging is not None:
-          return
+     if paused or seeking or pending_seek is not None or dragging is not None: return
 
      playback_slider.drawon = False # prevent slider from independently requesting a redraw
 
      # convert current sample index into playback time in seconds and update slider
      current_time = position / sample_rate
      duration = bufferSize / sample_rate
-     
      updating_slider = True
      playback_slider.set_val(current_time)
      updating_slider = False
-
      playback_slider.drawon = True
-
-     # Update timestamp display
      time_text.set_text(f"{format_time(current_time)} / {format_time(duration)}")
      fig.canvas.draw_idle()
 
@@ -298,7 +286,7 @@ def on_load(event):
      stream.stop()
      stream.close()
 
-     # Load new audio and calculate FFT
+     # load new audio and calculate FFT
      audio_file = filename
      load_audio(audio_file)
 
@@ -334,32 +322,17 @@ def on_load(event):
      wave_time = indices / sample_rate
 
      # plot the new waveform
-     waveform = slider_ax.fill_between(
-          wave_time,
-          0.5 + 0.45 * wave_min,
-          0.5 + 0.45 * wave_max,
-          color="steelblue",
-          alpha=0.7,
-          linewidth=0,
-          zorder=2
-     )
+     waveform = slider_ax.fill_between( wave_time, 0.5 + 0.45 * wave_min, 0.5 + 0.45 * wave_max, color="steelblue", alpha=0.7, linewidth=0, zorder=2)
 
      # Reset all EQ gains
      gains[:] = [0] * len(band_centers)
-
-     # filter coefficients
-     sos_matrix = build_sos(gains)
+     sos_matrix = build_sos(gains) # filter coefficients
      memory = np.zeros((len(sos_matrix), 2))
-
-     # update both frequency spectra
-     original_line.set_data(fft_freqs, fft_db)
+     original_line.set_data(fft_freqs, fft_db) # update frequency spectra
      ax.set_title(os.path.basename(audio_file))
 
-     # Update band lines
-     redraw_lines()
-
-     # start playing new audio
-     stream = start_stream()
+     redraw_lines() # Update band lines
+     stream = start_stream()  # start playing new audio
 
 # slider
 fig.subplots_adjust(bottom=0.35)
@@ -433,5 +406,3 @@ plt.pause(5)
 
 sd.wait()
 plt.show()"""
-
-
