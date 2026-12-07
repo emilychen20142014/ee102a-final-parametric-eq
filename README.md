@@ -30,7 +30,7 @@ Most relevant to the class was calculating the FFT, which we delve deeper on wit
 
 ### Peaking EQ Biquad Filter
 
-Originally, we weren't planning on using this filter, but realized that it had the following benefits:
+Originally, we werne't planning on using this filter, but realized that it had the following benefits:
 - It boosts frequency around center frequency while leaving rest of spectrum unchanged
 - Gain, center frequency, and width (Q) can be decided indepedently
 - Easy to compute & stable while still incoporating two most recent inputs/outputs
@@ -40,15 +40,29 @@ For further explanations on Peaking EQ Biquad, please see `SOS Building` section
 
 ### SOS Building
 
-- Through this we realized that as audio gain processed, changes may be applied actively only when SOS fitler partially updated
+We combine 6 biquad filters into 1 second-order section (SOS) matrix with one row per band, 6 coeffs / row ([b0,b1,b2,a0,a1,a2]). Then, we apply the handy `scipy.signal.sosfilt` to run audio through each section in series.
+
+If we used 6 single high-order filters, `things would explode and that would be bad` (in other words, rounding errors would rapidly increase in magnitude and significantly affect our final result after each filter is applied). Hence, we opted to combine all filters into second-order to keep overall filter stable.
+
+Through this we realized that as audio gain processed, changes may be applied actively only when SOS filter partially updated. Hence, we determined that we would need to build the full matrix, then swap it into the audio processing thread all after full matrix was completed.
 
 ### Threading
 
-- Really interesting! We ended up not using in final version, but learned how to maintain 2 tasks at once
+This was really interesting! We ended up not using in final version, but learned how to maintain 2 tasks at once (playing audio while plot stayed responsive to user input). The program still does several things at once:
+- Sounddevice output stream calls `audio_play` about every ~1024 samples
+- UI event loop for user mouse interface
+
+Instead of using threads/locks, we switched to communicating through shared variables. This is seen more within our code, one big example is we keep the sos_matrix complete by having audio callback read sos_matrix at the start of each block.
 
 ### UI/UX
 
-- Everything in dB, so you add the gain
+We implemented various types of UI/UX for the user to interact with the audio including:
+- EQ bars: user can drag each set band bar up/down on spectrum domain to increase/decrease gain of frequency band
+- User sees live spectrum being affected with EQ applied
+- x-axis is logarithmic (20Hz-20kHz), y-axis scales automatically so room is left above and below each gain bar
+- Slider below plot allows user to identify current song waveform "envelope" (min/max amplitude of chunks in time domain), allows user to traverse t/o song, current / total time updates t/o display
+- Pause/Resume buttons
+- Load audio button to select new mp3 file
 
 ## Course Connections
 
