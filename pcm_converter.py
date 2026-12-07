@@ -65,10 +65,7 @@ def load_audio(audio_file):
 
      band_avg_db = [] # calculate average dB for each band
      for low, high in zip(band_edges, band_edges[1:]): # so like current element = low, current element + 1 = high pairing
-          mask = (fft_og_freqs >= low) & (fft_og_freqs < high)
-          avg = fft_og_db[mask].mean() if mask.any() else -120    
-          band_avg_db.append(avg) # average dB value for each band after selecting only freqs that fall within current freq pair (band)
-     
+          band_avg_db.append(fft_db[(fft_freqs >= low) & (fft_freqs < high)].mean()) # average dB value for each band after selecting only freqs that fall within current freq pair (band)
      band_avg_db = np.array(band_avg_db)
 
 # Load initial audio file
