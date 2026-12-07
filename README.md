@@ -8,7 +8,8 @@ For our final project, we implemented a graphic equalizer for audio in Python. A
 
 ## Image
 
-< ADD IMAGE HERE>
+<img width="696" height="409" alt="Screenshot 2026-12-07 at 8 41 11 AM" src="https://github.com/user-attachments/assets/1db8a87c-7670-40d8-b469-90185fb96df5" />
+
 
 ## Video Demo
 
