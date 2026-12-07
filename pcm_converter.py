@@ -123,9 +123,23 @@ ax.grid(True, which="major", alpha=0.25)
 
 # create dragging lines for band to adjust gain
 band_lines = []
+band_labels = []
+
 for i, (lo,hi) in enumerate(zip(band_edges, band_edges[1:])):
+     y = band_avg_db[i]
+     
      line = ax.plot([lo, hi], [band_avg_db[i], band_avg_db[i]], color='r', linewidth=2)[0]
      band_lines.append(line)
+
+     label = ax.text(
+          band_centers[i], y + 3,
+          "0.0 dB",
+          ha="center",
+          va="bottom",
+          color="red",
+          fontsize=10
+     )
+     band_labels.append(label)
 
 update_y_axis() 
 
@@ -133,8 +147,13 @@ def redraw_lines():
      global sos_matrix
 
      for i, line in enumerate(band_lines):
-          y= band_avg_db[i]+gains[i] # note: y is the y position of the line (average dB value for current band plus user-adjusted gain)
+          y = band_avg_db[i]+gains[i] # note: y is the y position of the line (average dB value for current band plus user-adjusted gain)
           line.set_ydata([y,y]) # new dB position for line for both left and right endpts
+
+          # Update gain label position and value
+          band_labels[i].set_y(y + 3)
+          band_labels[i].set_text(f"{gains[i]:+.1f} dB")
+
      h = sosfreqz(sos_matrix, worN=fft_freqs, fs=sample_rate)[1] # build sos matrix
 
      edited_line.set_ydata(fft_db + 20 * np.log10(np.maximum(np.abs(h), 1e-10))) # add db equalizer curve onto spectrum (multiplying signals = adding db)
