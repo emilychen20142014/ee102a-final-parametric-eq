@@ -30,7 +30,7 @@ Most relevant to the class was calculating the FFT, which we delve deeper on wit
 
 ### Peaking EQ Biquad Filter
 
-Originally, we werne't planning on using this filter, but realized that it had the following benefits:
+Originally, we weren't planning on using this filter, but realized that it had the following benefits:
 - It boosts frequency around center frequency while leaving rest of spectrum unchanged
 - Gain, center frequency, and width (Q) can be decided indepedently
 - Easy to compute & stable while still incoporating two most recent inputs/outputs
