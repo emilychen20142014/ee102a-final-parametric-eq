@@ -27,4 +27,14 @@ https://docs.python.org/3/library/threading.html<br>
 https://python-sounddevice.readthedocs.io/en/latest/api/streams.html#sounddevice.OutputStream<br>
 
 notes for concepts we used t/o project:<br>
-will add
+will add<br>
+
+<img width="780" height="980" alt="image" src="https://github.com/user-attachments/assets/81cf2d0c-0a8d-431d-a3cc-0fd50c355ac9" />
+<img width="761" height="1055" alt="image" src="https://github.com/user-attachments/assets/c0760fd7-049c-49db-a63d-7789de700da4" />
+<img width="808" height="909" alt="image" src="https://github.com/user-attachments/assets/177f93bb-be70-461f-b0cb-565dae4e2e76" />
+<img width="824" height="549" alt="image" src="https://github.com/user-attachments/assets/39d68df6-0fc7-46e8-938b-36926bc4ddcc" />
+
+
+
+
+
