@@ -79,7 +79,7 @@ load_audio(audio_file)
 # more notes we took will be uploaded to readme but main idea is the more memory we use to
 # finalize our output, more accurate/advantageous filter will be instead of just
 # being single-direction slope
-def peaking_sos(f0, gain_db, fs,q=2.5): # 2.5 = more isolation
+def peaking_sos(f0, gain_db, fs,q=1.4): # 1.4 = one octave
      A= 10**(gain_db/40)
      w0 = 2* np.pi*f0/fs
      alpha = np.sin(w0)/(2 * q)
